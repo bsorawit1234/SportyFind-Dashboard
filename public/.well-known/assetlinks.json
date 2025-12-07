@@ -1,0 +1,10 @@
+[
+  {
+    "relation": ["delegate_permission/common.handle_all_urls"],
+    "target": {
+      "namespace": "android_app",
+      "package_name": "com.example.sportyfind",
+      "sha256_cert_fingerprints": ["21:6C:BE:79:D3:9A:79:6A:C2:29:F6:E8:4A:56:42:39:6D:00:94:63:9D:64:B0:4E:AC:33:13:4C:9A:59:A0:75"]
+    }
+  }
+]
