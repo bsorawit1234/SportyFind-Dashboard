@@ -1,21 +1,79 @@
+import { useState, useEffect } from 'react';
+import { BrowserRouter, Routes, Route, Navigate } from 'react-router-dom';
 import './App.css';
-import Header from './components/Header';
-import StatsGrid from './components/StatsGrid';
-import SportsSection from './components/SportsSection';
-import ReportedUsersTable from './components/ReportedUsersTable';
-import EventsTable from './components/EventsTable';
+import Login from './pages/Login';
+import Dashboard from './pages/Dashboard';
+import { verifyAdminRole } from './api';
+import { auth } from './firebase';
+
+const ProtectedRoute = ({ children }: { children: React.ReactNode }) => {
+  const [isAuthenticated, setIsAuthenticated] = useState<boolean | null>(null);
+
+  useEffect(() => {
+    const checkAuth = async () => {
+      const token = localStorage.getItem('adminToken');
+      if (!token) {
+        setIsAuthenticated(false);
+        return;
+      }
+
+      try {
+        const roleData = await verifyAdminRole();
+        if (roleData.isAdmin && roleData.role === 'ADMIN') {
+          setIsAuthenticated(true);
+        } else {
+          setIsAuthenticated(false);
+        }
+      } catch (err) {
+        setIsAuthenticated(false);
+      }
+    };
+
+    checkAuth();
+
+    // Set up Firebase auth listener to catch unexpected logouts
+    const unsubscribe = auth.onAuthStateChanged((user) => {
+      if (!user) {
+        localStorage.removeItem('adminToken');
+        setIsAuthenticated(false);
+      }
+    });
+
+    return () => unsubscribe();
+  }, []);
+
+  if (isAuthenticated === null) {
+    return (
+      <div style={{ display: 'flex', justifyContent: 'center', alignItems: 'center', height: '100vh' }}>
+        <h2>Verifying Admin Access...</h2>
+      </div>
+    );
+  }
+
+  if (isAuthenticated === false) {
+    return <Navigate to="/login" replace />;
+  }
+
+  return children;
+};
 
 function App() {
   return (
-    <div className="container">
-      <div className="main-content">
-        <Header />
-        <StatsGrid />
-        <SportsSection />
-        <ReportedUsersTable />
-        <EventsTable />
-      </div>
-    </div>
+    <BrowserRouter>
+      <Routes>
+        <Route path="/login" element={<Login />} />
+        <Route 
+          path="/dashboard" 
+          element={
+            <ProtectedRoute>
+              <Dashboard />
+            </ProtectedRoute>
+          } 
+        />
+        <Route path="/" element={<Navigate to="/dashboard" replace />} />
+        <Route path="*" element={<Navigate to="/login" replace />} />
+      </Routes>
+    </BrowserRouter>
   );
 }
 

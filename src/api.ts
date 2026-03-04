@@ -92,7 +92,13 @@ export interface PlaceDetails {
   formattedAddress: string;
 }
 
+export interface AdminRole {
+  isAdmin: boolean;
+  role: string;
+}
+
 // API Methods
+export const verifyAdminRole = () => apiClient.get<AdminRole>('/users/me/role').then(res => res.data);
 export const getStats = () => apiClient.get<DashboardStats>('/admin/stats').then(res => res.data);
 export const getSports = () => apiClient.get<Sport[]>('/admin/sports').then(res => res.data);
 export const createSport = (data: { name: string; icon_url: string }) => apiClient.post<Sport>('/admin/sports', data).then(res => res.data);
