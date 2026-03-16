@@ -18,7 +18,7 @@ const Login: React.FC = () => {
       
       const roleData = await verifyAdminRole();
       if (roleData.isAdmin && roleData.role === 'ADMIN') {
-        navigate('/dashboard');
+        navigate('/admin/dashboard');
       } else {
         auth.signOut();
         localStorage.removeItem('adminToken');
