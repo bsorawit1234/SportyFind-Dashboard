@@ -3,7 +3,7 @@
     "apps": [],
     "details": [
       {
-        "appID": "3WEEPL6MF4.-WEEPL6MF4.com.egco.sportyfinder.Runner",
+        "appID": "745QU66H89.~WEEPL6MF4.com.egco.sportyfinder.Runner",
         "paths": [
           "/event/*",
           "NOT /admin/*"
