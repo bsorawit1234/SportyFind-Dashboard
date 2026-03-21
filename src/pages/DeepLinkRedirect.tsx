@@ -22,7 +22,8 @@ export default function DeepLinkRedirect() {
       );
     } else if (isIOS) {
       // iOS Custom URL Scheme: attempts to forcibly open the app if they are viewing the page in Safari
-      window.location.replace(`sportyfind://event/${id}`);
+      // We use three slashes '///' to ensure 'event' acts as the path (e.g. /event/:id) rather than the hostname!
+      window.location.replace(`sportyfind:///event/${id}`);
     }
     
   }, [id]);
