@@ -5,6 +5,7 @@ import Login from './pages/Login';
 import Dashboard from './pages/Dashboard';
 import Privacy from './pages/Privacy';
 import Landing from './pages/Landing';
+import DeepLinkRedirect from './pages/DeepLinkRedirect';
 import { verifyAdminRole } from './api';
 import { auth } from './firebase';
 
@@ -64,7 +65,7 @@ function App() {
     <BrowserRouter>
       <Routes>
         <Route path="/" element={<Landing />} />
-        <Route path="/event/:id" element={<Landing />} />
+        <Route path="/event/:id" element={<DeepLinkRedirect />} />
         <Route path="/privacy" element={<Privacy />} />
         <Route path="/admin/login" element={<Login />} />
         <Route
