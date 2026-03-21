@@ -64,6 +64,7 @@ function App() {
     <BrowserRouter>
       <Routes>
         <Route path="/" element={<Landing />} />
+        <Route path="/event/:id" element={<Landing />} />
         <Route path="/privacy" element={<Privacy />} />
         <Route path="/admin/login" element={<Login />} />
         <Route
