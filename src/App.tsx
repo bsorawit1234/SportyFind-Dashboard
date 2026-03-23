@@ -34,9 +34,13 @@ const ProtectedRoute = ({ children }: { children: React.ReactNode }) => {
 
     checkAuth();
 
-    // Set up Firebase auth listener to catch unexpected logouts
-    const unsubscribe = auth.onAuthStateChanged((user) => {
-      if (!user) {
+    // Set up Firebase auth listener to catch unexpected logouts and refresh tokens
+    const unsubscribe = auth.onAuthStateChanged(async (user) => {
+      if (user) {
+        // Automatically refresh token on auth state change (like tab revisit)
+        const newToken = await user.getIdToken();
+        localStorage.setItem('adminToken', newToken);
+      } else {
         localStorage.removeItem('adminToken');
         setIsAuthenticated(false);
       }

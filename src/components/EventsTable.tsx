@@ -7,6 +7,8 @@ const EventsTable: React.FC = () => {
   const [loading, setLoading] = useState(true);
   const [search, setSearch] = useState('');
   const [isModalOpen, setIsModalOpen] = useState(false);
+  const [currentPage, setCurrentPage] = useState(1);
+  const itemsPerPage = 8;
 
   const fetchEvents = (query?: string) => {
     setLoading(true);
@@ -23,6 +25,7 @@ const EventsTable: React.FC = () => {
 
   useEffect(() => {
     const timer = setTimeout(() => {
+      setCurrentPage(1);
       fetchEvents(search);
     }, 300);
     return () => clearTimeout(timer);
@@ -37,6 +40,10 @@ const EventsTable: React.FC = () => {
       console.error("Failed to delete event", err);
     }
   };
+
+  const totalPages = Math.ceil(events.length / itemsPerPage);
+  const startIndex = (currentPage - 1) * itemsPerPage;
+  const paginatedEvents = events.slice(startIndex, startIndex + itemsPerPage);
 
   return (
     <div className="section">
@@ -69,7 +76,7 @@ const EventsTable: React.FC = () => {
               </tr>
             </thead>
             <tbody>
-              {events.map((event) => (
+              {paginatedEvents.map((event) => (
                 <tr key={event.id}>
                   <td>{event.event_name}</td>
                   <td>{event.created_by?.user_profile?.firstname} {event.created_by?.user_profile?.lastname}</td>
@@ -88,6 +95,27 @@ const EventsTable: React.FC = () => {
           </table>
         )}
       </div>
+      {totalPages > 1 && (
+        <div style={{ display: 'flex', justifyContent: 'center', alignItems: 'center', padding: '15px', gap: '15px' }}>
+          <button 
+            className="action-btn" 
+            style={{ background: '#e2e8f0', color: '#4a5568', padding: '8px 12px' }}
+            onClick={() => setCurrentPage(p => Math.max(1, p - 1))}
+            disabled={currentPage === 1}
+          >
+            Previous
+          </button>
+          <span style={{ fontSize: '14px', color: '#4a5568' }}>Page {currentPage} of {totalPages}</span>
+          <button 
+            className="action-btn" 
+            style={{ background: '#e2e8f0', color: '#4a5568', padding: '8px 12px' }}
+            onClick={() => setCurrentPage(p => Math.min(totalPages, p + 1))}
+            disabled={currentPage === totalPages}
+          >
+            Next
+          </button>
+        </div>
+      )}
       <CreateEventModal 
         isOpen={isModalOpen} 
         onClose={() => setIsModalOpen(false)} 

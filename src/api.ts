@@ -42,6 +42,7 @@ export interface UserProfile {
 export interface User {
   id: string;
   user_profile: UserProfile;
+  is_banned?: boolean;
 }
 
 export interface Report {
@@ -105,6 +106,7 @@ export const createSport = (data: { name: string; icon_url: string }) => apiClie
 export const toggleSportStatus = (id: number) => apiClient.patch<Sport>(`/admin/sports/${id}/toggle`).then(res => res.data);
 export const getReportedUsers = (search?: string) => apiClient.get<Report[]>('/admin/reports/users', { params: search ? { search } : undefined }).then(res => res.data);
 export const banUser = (reportId: string) => apiClient.post(`/admin/reports/users/${reportId}/ban`).then(res => res.data);
+export const unbanUser = (userId: string) => apiClient.post(`/admin/users/${userId}/unban`).then(res => res.data);
 export const dismissReport = (reportId: string) => apiClient.post<Report>(`/admin/reports/users/${reportId}/dismiss`).then(res => res.data);
 export const getEvents = (search?: string) => apiClient.get<Event[]>('/admin/events', { params: search ? { search } : undefined }).then(res => res.data);
 export const createEvent = (data: Partial<Event>) => apiClient.post<Event>('/admin/events', data).then(res => res.data);

@@ -1,5 +1,5 @@
 import React, { useEffect, useState } from 'react';
-import { getReportedUsers, banUser, dismissReport, type Report } from '../api';
+import { getReportedUsers, banUser, dismissReport, unbanUser, type Report } from '../api';
 
 const ReportedUsersTable: React.FC = () => {
   const [reports, setReports] = useState<Report[]>([]);
@@ -29,6 +29,7 @@ const ReportedUsersTable: React.FC = () => {
   }, [search]);
 
   const handleBan = async (id: string) => {
+    if (!window.confirm("Are you sure you want to ban this user?")) return;
     try {
       await banUser(id);
       fetchReports(search);
@@ -43,6 +44,16 @@ const ReportedUsersTable: React.FC = () => {
       fetchReports(search);
     } catch (err) {
       console.error("Failed to dismiss report", err);
+    }
+  };
+
+  const handleUnban = async (userId: string) => {
+    if (!window.confirm("Are you sure you want to unban this user?")) return;
+    try {
+      await unbanUser(userId);
+      fetchReports(search);
+    } catch (err) {
+      console.error("Failed to unban user", err);
     }
   };
 
@@ -91,6 +102,11 @@ const ReportedUsersTable: React.FC = () => {
                       <>
                         <button className="action-btn delete" onClick={() => handleBan(report.id)} style={{ marginRight: '8px' }}>Ban</button>
                         <button className="action-btn dismiss" onClick={() => handleDismiss(report.id)}>Dismiss</button>
+                      </>
+                    ) : report.status === 'BANNED' || report.reported_user?.is_banned ? (
+                      <>
+                        <button className="action-btn" onClick={() => handleUnban(report.reported_user.id)} style={{ background: '#48bb78', color: '#fff', marginRight: '8px' }}>Unban</button>
+                        <span className="badge" style={{ background: '#e2e8f0', color: '#4a5568' }}>{report.status}</span>
                       </>
                     ) : (
                       <span className="badge" style={{ background: '#e2e8f0', color: '#4a5568' }}>{report.status}</span>

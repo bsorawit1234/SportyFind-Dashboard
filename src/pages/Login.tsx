@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useState, useEffect } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { signInWithEmailAndPassword, signInWithPopup } from 'firebase/auth';
 import { auth, googleProvider } from '../firebase';
@@ -10,6 +10,21 @@ const Login: React.FC = () => {
   const [error, setError] = useState<string | null>(null);
   const [loading, setLoading] = useState(false);
   const navigate = useNavigate();
+
+  useEffect(() => {
+    const token = localStorage.getItem('adminToken');
+    if (token) {
+      verifyAdminRole()
+        .then((roleData) => {
+          if (roleData.isAdmin && roleData.role === 'ADMIN') {
+            navigate('/admin/dashboard', { replace: true });
+          }
+        })
+        .catch(() => {
+          // Token might be expired or invalid, just let them see the login page
+        });
+    }
+  }, [navigate]);
 
   const handleLoginSuccess = async (user: any) => {
     try {
