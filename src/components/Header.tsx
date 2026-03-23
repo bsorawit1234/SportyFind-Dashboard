@@ -7,9 +7,6 @@ const Header: React.FC = () => {
         <span style={{ fontSize: '24px' }}>🛡️</span>
         <span style={{ fontSize: '20px', fontWeight: '700', color: '#1a202c' }}>Admin</span>
       </div>
-      <div className="search-bar">
-        <input type="text" className="search-input" placeholder="Search..." />
-      </div>
       <div className="header-icons">
         <button className="icon-btn">🔔</button>
         <button className="icon-btn">⚙️</button>

@@ -109,8 +109,9 @@ body {
 }
 
 .stat-label {
-  color: #718096;
+  color: #1a202c !important;
   font-size: 14px;
+  font-weight: 600;
   margin-bottom: 8px;
 }
 
