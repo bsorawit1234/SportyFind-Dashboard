@@ -57,6 +57,14 @@ export interface Report {
   reported_user: User;
 }
 
+export interface PaginatedReports {
+  data: Report[];
+  total: number;
+  page: number;
+  limit: number;
+  totalPages: number;
+}
+
 export interface Event {
   id: string;
   event_name: string;
@@ -104,7 +112,7 @@ export const getStats = () => apiClient.get<DashboardStats>('/admin/stats').then
 export const getSports = () => apiClient.get<Sport[]>('/admin/sports').then(res => res.data);
 export const createSport = (data: { name: string; icon_url: string }) => apiClient.post<Sport>('/admin/sports', data).then(res => res.data);
 export const toggleSportStatus = (id: number) => apiClient.patch<Sport>(`/admin/sports/${id}/toggle`).then(res => res.data);
-export const getReportedUsers = (search?: string) => apiClient.get<Report[]>('/admin/reports/users', { params: search ? { search } : undefined }).then(res => res.data);
+export const getReportedUsers = (params?: { search?: string, status?: string, page?: number, limit?: number }) => apiClient.get<PaginatedReports>('/admin/reports/users', { params }).then(res => res.data);
 export const banUser = (reportId: string) => apiClient.post(`/admin/reports/users/${reportId}/ban`).then(res => res.data);
 export const unbanUser = (userId: string) => apiClient.post(`/admin/users/${userId}/unban`).then(res => res.data);
 export const dismissReport = (reportId: string) => apiClient.post<Report>(`/admin/reports/users/${reportId}/dismiss`).then(res => res.data);
